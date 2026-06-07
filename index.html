@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitStars — Browse Starred Repositories</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <i data-lucide="star" class="star-logo"></i>
+        <h1>Git<span class="gradient-text">Stars</span></h1>
+      </div>
+      <div class="actions">
+        <button id="btn-token-toggle" class="btn-icon" title="Configure GitHub Token">
+          <i data-lucide="key"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Config Modal / Drawer (Personal Access Token) -->
+    <div id="token-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>GitHub Token Settings</h3>
+          <button id="btn-modal-close" class="btn-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p>Provide a Personal Access Token (PAT) to increase the GitHub API rate limits (60 requests/hr unauthenticated vs 5000/hr authenticated). Your token is saved only in your local browser's storage.</p>
+          <div class="input-group">
+            <label for="input-pat">Personal Access Token</label>
+            <input type="password" id="input-pat" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-save-token" class="btn btn-primary">Save Token</button>
+          <button id="btn-clear-token" class="btn btn-secondary">Clear Token</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Username Input Area -->
+    <section class="search-section">
+      <div class="search-box">
+        <i data-lucide="github" class="input-icon"></i>
+        <input type="text" id="username-input" placeholder="Enter GitHub username (e.g. gaearon)" value="gaearon">
+        <button id="btn-fetch" class="btn btn-primary">
+          <span>Explore Stars</span>
+          <i data-lucide="arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- Stats & Filters Container (Initially hidden until loaded) -->
+    <section id="dashboard-section" class="dashboard-section hidden">
+      <!-- User profile brief -->
+      <div class="user-profile">
+        <img id="user-avatar" src="" alt="Avatar" class="avatar">
+        <div class="user-meta">
+          <h2 id="user-name">User Name</h2>
+          <a id="user-link" href="#" target="_blank" rel="noopener noreferrer">@username <i data-lucide="external-link" class="small-icon"></i></a>
+        </div>
+        <div class="stats-counter">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-total-stars">0</span>
+            <span class="stat-label">Starred Repos</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filters-bar">
+        <div class="search-filter">
+          <i data-lucide="search" class="filter-icon"></i>
+          <input type="text" id="repo-search" placeholder="Search starred repos...">
+        </div>
+        
+        <div class="dropdowns">
+          <div class="select-wrapper">
+            <i data-lucide="code" class="filter-icon"></i>
+            <select id="filter-language">
+              <option value="all">All Languages</option>
+            </select>
+          </div>
+
+          <div class="select-wrapper">
+            <i data-lucide="sliders-horizontal" class="filter-icon"></i>
+            <select id="sort-repos">
+              <option value="stars-desc">Stars (High to Low)</option>
+              <option value="stars-asc">Stars (Low to High)</option>
+              <option value="forks-desc">Forks (High to Low)</option>
+              <option value="name-asc">Name (A-Z)</option>
+              <option value="name-desc">Name (Z-A)</option>
+              <option value="updated-desc">Recently Updated</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Repo grid -->
+      <div id="repos-grid" class="repos-grid">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Pagination / Loading state -->
+      <div class="pagination-container">
+        <div id="loading-spinner" class="spinner hidden"></div>
+        <button id="btn-load-more" class="btn btn-secondary hidden">Load More Repositories</button>
+      </div>
+    </section>
+
+    <!-- Initial / Empty / Loading State Info -->
+    <section id="welcome-section" class="welcome-section">
+      <div class="welcome-card">
+        <i data-lucide="folder-git-2" class="welcome-icon"></i>
+        <h2>Welcome to GitStars</h2>
+        <p>Enter any GitHub username above to discover, search, and filter through their starred repositories in a clean, modern dashboard interface.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast hidden">
+    <div class="toast-content">
+      <i data-lucide="info" id="toast-icon"></i>
+      <span id="toast-message">Message goes here</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Initialize Lucide icons on page load
+    lucide.createIcons();
+  </script>
+</body>
+</html>
